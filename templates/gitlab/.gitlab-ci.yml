@@ -1,0 +1,15 @@
+stages:
+  - validate
+  - security
+  - deploy
+
+terraform_validate:
+  stage: validate
+  script:
+    - terraform init -backend=false
+    - terraform validate
+
+checkov_scan:
+  stage: security
+  script:
+    - checkov -d .

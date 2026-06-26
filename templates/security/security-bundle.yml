@@ -1,0 +1,19 @@
+name: security-bundle
+on:
+  workflow_call:
+jobs:
+  scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: python
+      - uses: github/codeql-action/analyze@v3
+      - uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: fs
+      - uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+      - uses: zricethezav/gitleaks-action@v2
